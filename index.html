@@ -4,35 +4,36 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Aditi Sharma · brewing something</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400;600&family=Special+Elite&display=swap">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 <style>
-:root{--bg:#fbfbf9;--ink:#1d1b24;--soft:#66636f;--line:#e4e2dc;--red:#ff3b3b;color-scheme:light}
-:root[data-theme=dark]{--bg:#17161c;--ink:#f1efe9;--soft:#a5a1ae;--line:#302e38;color-scheme:dark}
+:root{--bg:#fbfbf9;--ink:#1d1b24;--soft:#5f5c68;--line:#e4e2dc;--red:#ff3b3b;--pad:clamp(16px,4vw,40px);color-scheme:light}
+:root[data-theme=dark]{--bg:#17161c;--ink:#f1efe9;--soft:#aaa6b3;--line:#302e38;color-scheme:dark}
 *{box-sizing:border-box;margin:0}
-body{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font:16px/1.7 "Courier Prime",Courier,monospace;transition:background .3s,color .3s}
-header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:12px clamp(16px,4vw,40px);border-bottom:1px solid var(--line)}
-.name{font-weight:700;font-size:1.15rem;display:flex;align-items:center;gap:9px}
-.dot{width:9px;height:9px;border-radius:50%;background:var(--red);box-shadow:0 0 8px var(--red);animation:blink 1.2s infinite}
+body{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font:300 13.5px/1.7 "IBM Plex Mono",ui-monospace,monospace;transition:background .3s,color .3s}
+header{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding:10px var(--pad);border-bottom:1px solid var(--line)}
+.name{font:1.15rem "Special Elite",Courier,monospace;display:flex;align-items:center;gap:9px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--red);box-shadow:0 0 8px var(--red);animation:blink 1.2s infinite}
 @keyframes blink{50%{opacity:.2}}
-.right{display:flex;align-items:center;gap:14px;font-size:.85rem;color:var(--soft)}
+.right{display:flex;align-items:center;gap:14px;font-size:.9em;color:var(--soft)}
 button{font:inherit;cursor:pointer;color:inherit}
-.theme{display:flex;gap:2px;background:none;border:1px solid var(--line);border-radius:99px;padding:3px}
-.theme i{width:26px;height:26px;display:grid;place-items:center;border-radius:50%;font-size:.75rem}
+.theme{display:flex;gap:2px;background:none;border:1px solid var(--line);border-radius:99px;padding:2px}
+.theme i{width:24px;height:24px;display:grid;place-items:center;border-radius:50%;font-size:.75rem}
 .theme .fa-sun,:root[data-theme=dark] .theme .fa-moon{background:var(--ink);color:var(--bg)}
 :root[data-theme=dark] .theme .fa-sun{background:none;color:var(--soft)}
-main{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:48px 20px}
-h1{font-size:clamp(2rem,7vw,4.2rem);line-height:1.15;max-width:15ch}
-h1::after{content:"_";animation:blink 1s step-end infinite}
-p{max-width:54ch;margin-top:20px;color:var(--soft)}
-.btn{margin-top:30px;padding:11px 24px;border:1.5px solid var(--ink);border-radius:8px;background:var(--ink);color:var(--bg);font-weight:700}
+main{flex:1;width:100%;max-width:980px;margin:0 auto;display:flex;flex-direction:column;justify-content:center;padding:28px var(--pad)}
+h1{font:400 clamp(1.6rem,3.6vw,2.5rem)/1.25 "Special Elite",Courier,monospace;text-align:center;text-wrap:balance}
+h1::after{content:"_";color:var(--red);animation:blink 1s step-end infinite}
+.hello{text-align:center;max-width:60ch;margin:14px auto 0;font-weight:400}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:28px;padding-top:22px;border-top:1px dashed var(--line);color:var(--soft)}
+.btn{align-self:center;margin-top:26px;padding:9px 22px;border:1.5px solid var(--ink);border-radius:6px;background:var(--ink);color:var(--bg);font-weight:600}
 .btn.ghost{background:none;color:var(--ink)}
 .btn:hover{transform:translateY(-2px)}
 :focus-visible{outline:2px solid var(--red);outline-offset:3px}
-footer{display:flex;justify-content:center;gap:28px;padding:18px 18px calc(18px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}
-footer a{color:var(--soft);font-size:1.25rem}
+footer{display:flex;justify-content:center;gap:28px;padding:12px 12px calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}
+footer a{color:var(--soft);font-size:1.1rem}
 footer a:hover{color:var(--ink)}
-dialog{margin:auto;width:min(680px,94vw);max-height:94dvh;padding:18px;border:1px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink)}
+dialog{margin:auto;width:min(620px,94vw);max-height:94dvh;padding:18px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink)}
 dialog::backdrop{background:#0009}
 .top{display:flex;justify-content:space-between;align-items:center;gap:10px}
 .x{background:none;border:0;font-size:1.3rem}
@@ -40,9 +41,15 @@ canvas{display:block;width:100%;aspect-ratio:3/2;margin-top:12px;background:#fff
 .tools{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:12px}
 .ink{width:26px;height:26px;border-radius:50%;border:2px solid var(--bg);box-shadow:0 0 0 1px var(--line)}
 .ink[aria-pressed=true]{box-shadow:0 0 0 2px var(--ink)}
-.tools .btn{margin:0;padding:7px 16px}
+.tools .btn{margin:0;padding:6px 14px}
+#pick{cursor:pointer;background:conic-gradient(red,#ff0,#0f0,#0ff,#00f,#f0f,red)}
+#grid{display:grid;grid-template-columns:repeat(12,1fr);gap:2px;margin-top:10px}
+#grid[hidden]{display:none}
+#grid button{aspect-ratio:1;border:0;border-radius:3px}
+#grid button[aria-pressed=true]{box-shadow:inset 0 0 0 2px #fff,0 0 0 2px var(--ink)}
 .push{margin-left:auto}
-#status{min-height:1.7em;margin-top:10px;font-size:.85rem}
+#status{min-height:1.7em;margin-top:10px}
+@media (max-width:700px){.cols{grid-template-columns:1fr;gap:12px;margin-top:20px;padding-top:16px}}
 @media (max-width:480px){.right{width:100%;justify-content:space-between}.push{margin-left:0}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -57,15 +64,17 @@ canvas{display:block;width:100%;aspect-ratio:3/2;margin-top:12px;background:#fff
 </header>
 
 <main>
-  <h1>shh… the portfolio is still cooking</h1>
-  <p>hi, i’m Aditi Sharma. i design the pretty parts (UI/UX), then build the parts that make them work (full stack). currently doing both at PXLR.</p>
-  <p>off screen i’m a certified community person: meetups, dev events, and “wait, you should meet my friend”.</p>
-  <p>this page is under construction. pixels are stretching, bugs are being politely asked to leave. 🧸</p>
-  <button class="btn" id="open">notify me (with a doodle)</button>
+  <h1>a little bit of design. a lot of code. still loading.</h1>
+  <p class="hello">Hey, I'm Aditi Sharma — a designer who loves making things look good and a developer who makes sure they actually work.</p>
+  <div class="cols">
+    <p>I move between pixels and code, crafting thoughtful UI/UX experiences and bringing them to life with full-stack development. Currently wearing both hats at PXLR.</p>
+    <p>When I'm not pushing pixels or arguing with bugs, I'm probably out collecting people, not just contacts. Meetups, dev events, community building, and the occasional "wait, you two HAVE to meet" are kind of my thing.</p>
+    <p>As for this little corner of the internet? It's still a work in progress. The pixels are finding their place, the code is having its character development arc, and the bugs have been politely asked to reconsider their life choices.</p>
+  </div>
+  <button class="btn" id="open">notify me ?</button>
 </main>
 
 <footer>
-  <!-- replace the GitHub and LinkedIn links with yours -->
   <a href="https://github.com/adiiteeaaa" aria-label="GitHub" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i></a>
   <a href="https://linkedin.com/in/aditi-sharma-pxlr" aria-label="LinkedIn" target="_blank" rel="noopener"><i class="fa-brands fa-linkedin-in"></i></a>
   <a href="https://x.com/adiiteeaaaa" aria-label="X" target="_blank" rel="noopener"><i class="fa-brands fa-x-twitter"></i></a>
@@ -76,18 +85,22 @@ canvas{display:block;width:100%;aspect-ratio:3/2;margin-top:12px;background:#fff
   <div class="top"><strong>doodle me something ✏️</strong><button class="x" id="close" aria-label="Close">×</button></div>
   <canvas id="c" width="900" height="600"></canvas>
   <div class="tools">
-    <button class="ink" style="background:#1d1b24" data-c="#1d1b24" aria-label="Black" aria-pressed="true"></button>
-    <button class="ink" style="background:#ff3b3b" data-c="#ff3b3b" aria-label="Red" aria-pressed="false"></button>
-    <button class="ink" style="background:#3366ff" data-c="#3366ff" aria-label="Blue" aria-pressed="false"></button>
-    <button class="ink" style="background:#13a36f" data-c="#13a36f" aria-label="Green" aria-pressed="false"></button>
+    <button class="ink" style="background:#4a4853" data-c="#4a4853" aria-label="Pastel black" aria-pressed="true"></button>
+    <button class="ink" style="background:#ff9a9a" data-c="#ff9a9a" aria-label="Pastel red" aria-pressed="false"></button>
+    <button class="ink" style="background:#93d9b0" data-c="#93d9b0" aria-label="Pastel green" aria-pressed="false"></button>
+    <button class="ink" style="background:#9bbcff" data-c="#9bbcff" aria-label="Pastel blue" aria-pressed="false"></button>
+    <button class="ink" id="pick" aria-label="Open colour grid" aria-expanded="false" aria-pressed="false" title="more colours"></button>
     <button class="btn ghost" id="clear">clear</button>
     <button class="btn ghost" id="save">save</button>
     <button class="btn push" id="send">send</button>
   </div>
+  <div id="grid" role="group" aria-label="Colour grid" hidden></div>
   <form id="form" action="https://formsubmit.co/aditisharma98574@gmail.com" method="POST" enctype="multipart/form-data" target="_blank">
     <input type="hidden" name="_subject" value="New doodle from your portfolio">
     <p style="margin-top:12px"><label>your email, if you want the launch ping<br>
       <input type="email" name="email" style="width:100%;padding:8px;font:inherit;background:none;color:inherit;border:1px solid var(--line);border-radius:6px"></label></p>
+    <p style="margin-top:10px"><label>wanna say something? (totally optional)<br>
+      <textarea name="message" rows="2" maxlength="500" placeholder="a hello, an idea, a bad pun..." style="width:100%;padding:8px;font:inherit;background:none;color:inherit;border:1px solid var(--line);border-radius:6px;resize:vertical"></textarea></label></p>
     <input type="file" name="attachment" id="file" hidden>
   </form>
   <p id="status" role="status"></p>
@@ -111,7 +124,7 @@ tick(); setInterval(tick, 1000);
 
 // doodle pad
 const c = $('c'), ctx = c.getContext('2d');
-let color = '#1d1b24', drawing = false, dirty = false;
+let color = '#4a4853', drawing = false, dirty = false;
 function clear() {
   ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, c.width, c.height);
   dirty = false; $('status').textContent = '';
@@ -132,10 +145,32 @@ c.onpointerdown = e => {
 c.onpointermove = e => drawing && line(e);
 c.onpointerup = c.onpointercancel = () => drawing = false;
 
-document.querySelectorAll('.ink').forEach(b => b.onclick = () => {
-  color = b.dataset.c;
-  document.querySelectorAll('.ink').forEach(x => x.setAttribute('aria-pressed', x === b));
+const pick = $('pick'), grid = $('grid');
+function use(el, value) {
+  color = value;
+  document.querySelectorAll('.ink, #grid button').forEach(x => x !== pick && x.setAttribute('aria-pressed', x === el));
+  const custom = el.parentNode === grid;
+  pick.setAttribute('aria-pressed', custom);
+  pick.style.background = custom ? value : '';
+}
+document.querySelectorAll('.ink[data-c]').forEach(b => b.onclick = () => use(b, b.dataset.c));
+
+// colour grid: one row of greys, then light to dark across 12 hues
+[null, 88, 76, 64, 52, 40, 28, 18].forEach((light, row) => {
+  for (let i = 0; i < 12; i++) {
+    const value = row ? `hsl(${i * 30} 85% ${light}%)` : `hsl(0 0% ${Math.round(100 - i * 100 / 11)}%)`;
+    const b = document.createElement('button');
+    b.style.background = value;
+    b.setAttribute('aria-label', value);
+    b.setAttribute('aria-pressed', 'false');
+    b.onclick = () => use(b, value);
+    grid.append(b);
+  }
 });
+pick.onclick = () => {
+  grid.hidden = !grid.hidden;
+  pick.setAttribute('aria-expanded', !grid.hidden);
+};
 $('open').onclick = () => $('pad').showModal();
 $('close').onclick = () => $('pad').close();
 $('clear').onclick = clear;
@@ -154,7 +189,7 @@ $('send').onclick = () => {
     $('form').submit();
     $('status').textContent = 'finish sending in the new tab ✨';
   } catch (e) {
-    $('status').textContent = 'this browser can’t attach it. tap save, then email it to aditisharma98574@gmail.com';
+    $('status').textContent = 'this browser can’t attach it. tap save, then email it to aditisharma98574@gmail.com with your message';
   }
 };
 </script>
