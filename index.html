@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Aditi Sharma · brewing something</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<style>
+:root{--bg:#fbfbf9;--ink:#1d1b24;--soft:#66636f;--line:#e4e2dc;--red:#ff3b3b;color-scheme:light}
+:root[data-theme=dark]{--bg:#17161c;--ink:#f1efe9;--soft:#a5a1ae;--line:#302e38;color-scheme:dark}
+*{box-sizing:border-box;margin:0}
+body{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font:16px/1.7 "Courier Prime",Courier,monospace;transition:background .3s,color .3s}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:12px clamp(16px,4vw,40px);border-bottom:1px solid var(--line)}
+.name{font-weight:700;font-size:1.15rem;display:flex;align-items:center;gap:9px}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--red);box-shadow:0 0 8px var(--red);animation:blink 1.2s infinite}
+@keyframes blink{50%{opacity:.2}}
+.right{display:flex;align-items:center;gap:14px;font-size:.85rem;color:var(--soft)}
+button{font:inherit;cursor:pointer;color:inherit}
+.theme{display:flex;gap:2px;background:none;border:1px solid var(--line);border-radius:99px;padding:3px}
+.theme i{width:26px;height:26px;display:grid;place-items:center;border-radius:50%;font-size:.75rem}
+.theme .fa-sun,:root[data-theme=dark] .theme .fa-moon{background:var(--ink);color:var(--bg)}
+:root[data-theme=dark] .theme .fa-sun{background:none;color:var(--soft)}
+main{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:48px 20px}
+h1{font-size:clamp(2rem,7vw,4.2rem);line-height:1.15;max-width:15ch}
+h1::after{content:"_";animation:blink 1s step-end infinite}
+p{max-width:54ch;margin-top:20px;color:var(--soft)}
+.btn{margin-top:30px;padding:11px 24px;border:1.5px solid var(--ink);border-radius:8px;background:var(--ink);color:var(--bg);font-weight:700}
+.btn.ghost{background:none;color:var(--ink)}
+.btn:hover{transform:translateY(-2px)}
+:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+footer{display:flex;justify-content:center;gap:28px;padding:18px 18px calc(18px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}
+footer a{color:var(--soft);font-size:1.25rem}
+footer a:hover{color:var(--ink)}
+dialog{margin:auto;width:min(680px,94vw);max-height:94dvh;padding:18px;border:1px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:#0009}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.x{background:none;border:0;font-size:1.3rem}
+canvas{display:block;width:100%;aspect-ratio:3/2;margin-top:12px;background:#fff;border:1.5px dashed #aaa;border-radius:10px;touch-action:none;cursor:crosshair}
+.tools{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:12px}
+.ink{width:26px;height:26px;border-radius:50%;border:2px solid var(--bg);box-shadow:0 0 0 1px var(--line)}
+.ink[aria-pressed=true]{box-shadow:0 0 0 2px var(--ink)}
+.tools .btn{margin:0;padding:7px 16px}
+.push{margin-left:auto}
+#status{min-height:1.7em;margin-top:10px;font-size:.85rem}
+@media (max-width:480px){.right{width:100%;justify-content:space-between}.push{margin-left:0}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="name"><span class="dot"></span>aditi</div>
+  <div class="right">
+    <span><i class="fa-solid fa-location-dot"></i> Durg, IN · <time id="clock">--:--</time> IST</span>
+    <button class="theme" id="theme" aria-label="Switch light or dark mode"><i class="fa-solid fa-sun"></i><i class="fa-solid fa-moon"></i></button>
+  </div>
+</header>
+
+<main>
+  <h1>shh… the portfolio is still cooking</h1>
+  <p>hi, i’m Aditi Sharma. i design the pretty parts (UI/UX), then build the parts that make them work (full stack). currently doing both at PXLR.</p>
+  <p>off screen i’m a certified community person: meetups, dev events, and “wait, you should meet my friend”.</p>
+  <p>this page is under construction. pixels are stretching, bugs are being politely asked to leave. 🧸</p>
+  <button class="btn" id="open">notify me (with a doodle)</button>
+</main>
+
+<footer>
+  <!-- replace the GitHub and LinkedIn links with yours -->
+  <a href="https://github.com/adiiteeaaa" aria-label="GitHub" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i></a>
+  <a href="https://linkedin.com/in/aditi-sharma-pxlr" aria-label="LinkedIn" target="_blank" rel="noopener"><i class="fa-brands fa-linkedin-in"></i></a>
+  <a href="https://x.com/adiiteeaaaa" aria-label="X" target="_blank" rel="noopener"><i class="fa-brands fa-x-twitter"></i></a>
+  <a href="mailto:aditisharma98574@gmail.com" aria-label="Email"><i class="fa-regular fa-envelope"></i></a>
+</footer>
+
+<dialog id="pad" aria-label="Doodle pad">
+  <div class="top"><strong>doodle me something ✏️</strong><button class="x" id="close" aria-label="Close">×</button></div>
+  <canvas id="c" width="900" height="600"></canvas>
+  <div class="tools">
+    <button class="ink" style="background:#1d1b24" data-c="#1d1b24" aria-label="Black" aria-pressed="true"></button>
+    <button class="ink" style="background:#ff3b3b" data-c="#ff3b3b" aria-label="Red" aria-pressed="false"></button>
+    <button class="ink" style="background:#3366ff" data-c="#3366ff" aria-label="Blue" aria-pressed="false"></button>
+    <button class="ink" style="background:#13a36f" data-c="#13a36f" aria-label="Green" aria-pressed="false"></button>
+    <button class="btn ghost" id="clear">clear</button>
+    <button class="btn ghost" id="save">save</button>
+    <button class="btn push" id="send">send</button>
+  </div>
+  <form id="form" action="https://formsubmit.co/aditisharma98574@gmail.com" method="POST" enctype="multipart/form-data" target="_blank">
+    <input type="hidden" name="_subject" value="New doodle from your portfolio">
+    <p style="margin-top:12px"><label>your email, if you want the launch ping<br>
+      <input type="email" name="email" style="width:100%;padding:8px;font:inherit;background:none;color:inherit;border:1px solid var(--line);border-radius:6px"></label></p>
+    <input type="file" name="attachment" id="file" hidden>
+  </form>
+  <p id="status" role="status"></p>
+</dialog>
+
+<script>
+const $ = id => document.getElementById(id);
+
+// theme
+const root = document.documentElement;
+let saved; try { saved = localStorage.getItem('theme'); } catch (e) {}
+root.dataset.theme = saved || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+$('theme').onclick = () => {
+  root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+  try { localStorage.setItem('theme', root.dataset.theme); } catch (e) {}
+};
+
+// clock (India time)
+const tick = () => $('clock').textContent = new Date().toLocaleTimeString('en-IN', {timeZone:'Asia/Kolkata', hour:'2-digit', minute:'2-digit'});
+tick(); setInterval(tick, 1000);
+
+// doodle pad
+const c = $('c'), ctx = c.getContext('2d');
+let color = '#1d1b24', drawing = false, dirty = false;
+function clear() {
+  ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, c.width, c.height);
+  dirty = false; $('status').textContent = '';
+}
+clear();
+const pos = e => {
+  const r = c.getBoundingClientRect();
+  return [(e.clientX - r.left) * c.width / r.width, (e.clientY - r.top) * c.height / r.height];
+};
+function line(e) {
+  ctx.lineTo(...pos(e)); ctx.stroke(); dirty = true;
+}
+c.onpointerdown = e => {
+  drawing = true; c.setPointerCapture(e.pointerId);
+  ctx.strokeStyle = color; ctx.lineWidth = 6; ctx.lineCap = ctx.lineJoin = 'round';
+  ctx.beginPath(); ctx.moveTo(...pos(e)); line(e);
+};
+c.onpointermove = e => drawing && line(e);
+c.onpointerup = c.onpointercancel = () => drawing = false;
+
+document.querySelectorAll('.ink').forEach(b => b.onclick = () => {
+  color = b.dataset.c;
+  document.querySelectorAll('.ink').forEach(x => x.setAttribute('aria-pressed', x === b));
+});
+$('open').onclick = () => $('pad').showModal();
+$('close').onclick = () => $('pad').close();
+$('clear').onclick = clear;
+$('save').onclick = () => {
+  const a = document.createElement('a');
+  a.href = c.toDataURL('image/png'); a.download = 'doodle-for-aditi.png'; a.click();
+};
+$('send').onclick = () => {
+  if (!dirty) return $('status').textContent = 'draw something first, even a tiny blob counts.';
+  if (!$('form').reportValidity()) return;
+  try {
+    const bytes = Uint8Array.from(atob(c.toDataURL('image/png').split(',')[1]), ch => ch.charCodeAt(0));
+    const dt = new DataTransfer();
+    dt.items.add(new File([bytes], 'doodle.png', {type:'image/png'}));
+    $('file').files = dt.files;
+    $('form').submit();
+    $('status').textContent = 'finish sending in the new tab ✨';
+  } catch (e) {
+    $('status').textContent = 'this browser can’t attach it. tap save, then email it to aditisharma98574@gmail.com';
+  }
+};
+</script>
+</body>
+</html>
